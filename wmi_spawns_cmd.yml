@@ -1,0 +1,25 @@
+title: WMI Spawning Command Interpreter
+id: 1b4b3a10-88b2-4c5a-80d5-39d1d6de9b9b
+status: experimental
+description: WMI (wmic.exe or WmiPrvSE.exe) spawning cmd.exe or powershell.exe
+author: team@sigma-local
+date: 2025/10/23
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent_wmi:
+    ParentImage|endswith:
+      - '\wmic.exe'
+      - '\WmiPrvSE.exe'
+  child_shell:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+  condition: parent_wmi and child_shell
+falsepositives:
+  - Admin automation via WMI
+level: medium
+tags:
+  - attack.t1047
+  - attack.t1059

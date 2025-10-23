@@ -1,0 +1,19 @@
+title: Suspicious PowerShell EncodedCommand Usage
+id: 7e5b0d9d-2f6a-4e2e-98e5-7d9040c4e0a1
+status: experimental
+description: Detects PowerShell launched with Base64-encoded command
+author: team@sigma-local
+date: 2025/10/23
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: 'EncodedCommand'
+  condition: selection
+falsepositives:
+  - Admin/IT scripts
+level: medium
+tags:
+  - attack.t1059.001
